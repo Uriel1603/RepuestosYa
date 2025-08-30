@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<div class="section-title">Comercios</div>
+<form class="filters" method="get">
+  <input class="input" name="q" placeholder="Buscar por nombre o ciudad" value="{{ q or '' }}">
+  <button class="button" type="submit">Buscar</button>
+</form>
+<div class="grid" style="margin-top:12px">
+{% for c in comercios %}
+  <div class="card">
+    <h4 style="margin:6px 0">{{ c.nombre }}</h4>
+    <div class="muted">{{ c.ciudad }} • {{ c.provincia }}</div>
+    {% if c.url_base %}<a class="button" style="margin-top:8px" href="{{ c.url_base }}" target="_blank">Ver tienda</a>{% endif %}
+  </div>
+{% else %}<div>No se encontraron comercios.</div>{% endfor %}
+</div>{% endblock %}

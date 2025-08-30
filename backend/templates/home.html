@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<div class="hero"><strong>Banner — Carrusel de marcas</strong></div>
+<div class="section-title">Productos Destacados</div>
+<div class="grid">
+{% for p in productos %}
+  <div class="card">
+    <div class="badge">{{ p.categoria }}</div>
+    <h4>{{ p.titulo }}</h4>
+    {% set mins = [] %}
+    {% for o in p.offers %}{% set _ = mins.append((o.precio + (o.costo_envio or 0))) %}{% endfor %}
+    {% if mins %}<div class="price">Desde {{ (mins|min) | money }}</div>{% else %}<div class="price">—</div>{% endif %}
+    <a class="button" style="margin-top:6px" href="{{ url_for('pages.producto', pid=p.id) }}">Ver</a>
+  </div>
+{% endfor %}
+</div>{% endblock %}

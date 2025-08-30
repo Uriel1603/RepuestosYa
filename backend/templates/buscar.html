@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block content %}
+<div class="section-title">Resultados de búsqueda</div>
+
+{% if cat or veh or brand %}
+  <div class="muted" style="margin:8px 0">
+    Filtros:
+    {% if cat %}<span> Categoría: <strong>{{ cat }}</strong></span>{% endif %}
+    {% if veh %}<span> • Vehículo: <strong>{{ veh }}</strong></span>{% endif %}
+    {% if brand %}<span> • Marca: <strong>{{ brand }}</strong></span>{% endif %}
+    <a href="{{ url_for('pages.buscar') }}" style="margin-left:8px">Limpiar</a>
+  </div>
+{% endif %}
+
+<form class="filters" method="get">
+  <input class="input" name="q" placeholder="¿Qué buscás?" value="{{ q or '' }}">
+  <input class="input" name="min" type="number" step="100" placeholder="Precio min" value="{{ min or '' }}">
+  <input class="input" name="max" type="number" step="100" placeholder="Precio max" value="{{ max or '' }}">
+  <button class="button" type="submit">Aplicar</button>
+</form>
+<div class="grid" style="margin-top:12px">
+{% for p in resultados %}
+  <div class="card">
+    <div class="badge">{{ p.categoria }}</div>
+    <h4>{{ p.titulo }}</h4>
+    {% set mins = [] %}
+    {% for o in p.offers %}{% set _ = mins.append((o.precio + (o.costo_envio or 0))) %}{% endfor %}
+    {% if mins %}<div class="price">Desde {{ (mins|min) | money }}</div>{% else %}<div class="price">—</div>{% endif %}
+    <a class="button" style="margin-top:6px" href="{{ url_for('pages.producto', pid=p.id) }}">Ver</a>
+  </div>
+{% else %}
+  <div>No se encontraron resultados{% if q %} para "{{ q }}"{% endif %}.</div>
+{% endfor %}
+</div>{% endblock %}

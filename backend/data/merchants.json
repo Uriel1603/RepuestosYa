@@ -1,0 +1,4 @@
+[
+  {"nombre":"Casa de Repuestos San Martín","url_base":"https://example.com/sanmartin","ciudad":"CABA","provincia":"CABA","tiene_tienda_online":true},
+  {"nombre":"AutoParts Litoral","url_base":"https://example.com/litoral","ciudad":"Rosario","provincia":"Santa Fe","tiene_tienda_online":true}
+]

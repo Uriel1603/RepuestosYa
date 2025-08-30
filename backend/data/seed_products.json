@@ -1,0 +1,6 @@
+[
+  {"titulo":"Bujía NGK BKR6E","marca":"NGK","sku":"NGK-BKR6E","mpn":"BKR6E","categoria":"Motor","vehiculos":["Autos","VW Golf","Ford Escort Zetec 1.8"],"img_url":""},
+  {"titulo":"Filtro de aceite Motorcraft Zetec 1.8","marca":"Motorcraft","sku":"FO-Z18-MC-FA","mpn":"MC-FA-ZET18","categoria":"Filtros","vehiculos":["Autos","Ford Escort Zetec 1.8"],"img_url":""},
+  {"titulo":"Correa de distribución Gates","marca":"Gates","sku":"GATES-ZETEC18","mpn":"GT-Z18","categoria":"Distribución","vehiculos":["Autos","Ford Zetec 1.8"],"img_url":""},
+  {"titulo":"Pastillas de freno Delanteras","marca":"Brembo","sku":"PF-DEL-FO14","mpn":"PF-FO14","categoria":"Frenos","vehiculos":["Autos","Ford varios"],"img_url":""}
+]

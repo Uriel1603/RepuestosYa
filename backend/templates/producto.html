@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% block content %}
+{% if not producto %}<div class="card">Producto no encontrado.</div>{% else %}
+<div class="section-title">Productos Destacados</div>
+<div class="card">
+  <div style="display:grid;grid-template-columns:240px 1fr;gap:16px">
+    <div style="background:#eef2f7;height:180px;border-radius:8px;display:grid;place-items:center">IMG</div>
+    <div>
+      <div class="badge">{{ producto.categoria }}</div>
+      <h2 style="margin:8px 0">{{ producto.titulo }}</h2>
+      {% if barato %}
+        <a class="button" href="{{ barato.url_producto }}" target="_blank" rel="nofollow noopener">Ver producto en la tienda más barata</a>
+        <div class="muted" style="margin-top:6px">
+          Desde {{ (barato.precio + (barato.costo_envio or 0)) | money }}
+          • {{ barato.merchant.nombre }} • {{ barato.actualizado_en | timeago }}
+        </div>
+      {% else %}<div class="muted">Sin ofertas por ahora.</div>{% endif %}
+    </div>
+  </div>
+</div>
+<h3 style="margin-top:16px">Otras opciones</h3>
+<table class="table">
+  <thead><tr><th>Tienda</th><th>Precio</th><th>Envío</th><th>Stock</th><th>Actualizado</th><th></th></tr></thead>
+  <tbody>
+  {% for o in ofertas %}
+    <tr>
+      <td>{{ o.merchant.nombre }}</td>
+      <td>{{ o.precio | money }}</td>
+      <td>{{ (o.costo_envio or 0) | money }}</td>
+      <td>{{ o.stock if o.stock is not none else "—" }}</td>
+      <td>{{ o.actualizado_en | timeago }}</td>
+      <td><a class="button" href="{{ o.url_producto }}" target="_blank">Ver en tienda</a></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">Sin ofertas registradas. <a href="?refresh=1">Actualizar</a></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}{% endblock %}
